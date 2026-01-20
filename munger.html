@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Munger Latticework | Complete Mental Models Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #fcfbf9;
+            --cream-dark: #f5f3ef;
+            --charcoal: #2d2d2d;
+            --charcoal-light: #4a4a4a;
+            --gold: #b8a067;
+            --gold-light: #d4c59a;
+            --green-dark: #1a3a2f;
+            --slate: #5a6b6a;
+            --paper: #faf9f6;
+
+            /* Category colors */
+            --psychology: #8b6914;
+            --psychology-bg: #f0e6d8;
+            --economics: #2d5a3d;
+            --economics-bg: #d8e8dc;
+            --physics: #3d5a80;
+            --physics-bg: #dbe4ef;
+            --math: #6b4d6b;
+            --math-bg: #e8dce8;
+            --biology: #5a4a3a;
+            --biology-bg: #e8e0d8;
+            --systems: #4a5568;
+            --systems-bg: #e2e8f0;
+            --investing: #1a5a4a;
+            --investing-bg: #d0e8e0;
+            --microeconomics: #6b5b3d;
+            --microeconomics-bg: #f0e8d8;
+        }
+
+        [data-theme="dark"] {
+            --cream: #1a1a1a;
+            --cream-dark: #242424;
+            --charcoal: #f5f3ef;
+            --charcoal-light: #d4d4d4;
+            --paper: #0d0d0d;
+            --psychology-bg: #3d3020;
+            --economics-bg: #203028;
+            --physics-bg: #202830;
+            --math-bg: #302830;
+            --biology-bg: #302820;
+            --systems-bg: #282830;
+            --investing-bg: #203028;
+            --microeconomics-bg: #383020;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.7;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, var(--cream) 60%, transparent);
+            transition: all 0.3s ease;
+        }
+
+        .nav-scrolled {
+            background: var(--cream);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--charcoal);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--charcoal-light);
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: var(--charcoal);
+        }
+
+        .theme-toggle:hover {
+            background: var(--charcoal);
+            color: var(--cream);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(184, 160, 103, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(26, 58, 47, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-subtitle {
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.15;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            color: var(--charcoal-light);
+            max-width: 700px;
+            margin: 0 auto 1rem;
+            line-height: 1.8;
+        }
+
+        .hero-attribution {
+            font-size: 0.9rem;
+            color: var(--slate);
+            margin-bottom: 3rem;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            color: var(--charcoal-light);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .model-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--green-dark);
+            color: var(--cream);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        /* Search Bar */
+        .search-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 1.25rem 1.5rem 1.25rem 3.5rem;
+            font-size: 1rem;
+            border: 1px solid rgba(45, 45, 45, 0.15);
+            border-radius: 50px;
+            background: var(--paper);
+            color: var(--charcoal);
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 4px 30px rgba(184, 160, 103, 0.15);
+        }
+
+        .search-bar::placeholder {
+            color: var(--slate);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--slate);
+        }
+
+        .search-results-count {
+            text-align: center;
+            color: var(--slate);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            min-height: 1.5rem;
+        }
+
+        /* Filter Pills */
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .filter-pill {
+            padding: 0.6rem 1.25rem;
+            border: 1px solid rgba(45, 45, 45, 0.2);
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: var(--charcoal-light);
+        }
+
+        .filter-pill:hover, .filter-pill.active {
+            background: var(--charcoal);
+            color: var(--cream);
+            border-color: var(--charcoal);
+        }
+
+        .filter-pill.active {
+            background: var(--green-dark);
+            border-color: var(--green-dark);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--slate);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 4rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--charcoal-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Latticework Navigation */
+        .latticework-section {
+            background: var(--cream-dark);
+        }
+
+        .disciplines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .discipline-card {
+            background: var(--paper);
+            padding: 2.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+
+        .discipline-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--gold);
+            transition: height 0.4s ease;
+        }
+
+        .discipline-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: rgba(184, 160, 103, 0.3);
+        }
+
+        .discipline-card:hover::before {
+            height: 100%;
+        }
+
+        .discipline-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .discipline-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .discipline-card p {
+            color: var(--charcoal-light);
+            font-size: 0.95rem;
+        }
+
+        .discipline-count {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.4rem 0.8rem;
+            background: var(--cream-dark);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--slate);
+            letter-spacing: 0.5px;
+        }
+
+        /* Models Grid */
+        .models-section {
+            background: var(--cream);
+        }
+
+        .category-section {
+            margin-bottom: 4rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--cream-dark);
+        }
+
+        .category-header h3 {
+            font-size: 1.75rem;
+        }
+
+        .category-header .count {
+            padding: 0.35rem 0.75rem;
+            background: var(--cream-dark);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--slate);
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .model-card {
+            background: var(--paper);
+            border: 1px solid rgba(45, 45, 45, 0.08);
+            border-radius: 4px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .model-card::after {
+            content: '→';
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            font-size: 1.25rem;
+            color: var(--gold);
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .model-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            border-color: var(--gold);
+        }
+
+        .model-card:hover::after {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .model-card.hidden {
+            display: none;
+        }
+
+        .model-category {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .model-category.psychology { background: var(--psychology-bg); color: var(--psychology); }
+        .model-category.economics { background: var(--economics-bg); color: var(--economics); }
+        .model-category.physics { background: var(--physics-bg); color: var(--physics); }
+        .model-category.math { background: var(--math-bg); color: var(--math); }
+        .model-category.biology { background: var(--biology-bg); color: var(--biology); }
+        .model-category.systems { background: var(--systems-bg); color: var(--systems); }
+        .model-category.investing { background: var(--investing-bg); color: var(--investing); }
+        .model-category.microeconomics { background: var(--microeconomics-bg); color: var(--microeconomics); }
+
+        .model-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            transition: color 0.3s ease;
+            padding-right: 2rem;
+        }
+
+        .model-card:hover h3 {
+            color: var(--gold);
+        }
+
+        .model-card p {
+            color: var(--charcoal-light);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .model-number {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 0.7rem;
+            color: var(--slate);
+            font-weight: 600;
+        }
+
+        /* Application Lab */
+        .application-section {
+            background: var(--green-dark);
+            color: var(--cream);
+        }
+
+        .application-section .section-header h2 {
+            color: var(--cream);
+        }
+
+        .application-section .section-header p {
+            color: rgba(252, 251, 249, 0.7);
+        }
+
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .application-card {
+            background: rgba(252, 251, 249, 0.05);
+            border: 1px solid rgba(252, 251, 249, 0.1);
+            border-radius: 4px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .application-card:hover {
+            background: rgba(252, 251, 249, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .application-card h3 {
+            color: var(--gold-light);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .application-card p {
+            color: rgba(252, 251, 249, 0.8);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .models-used {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .models-used span {
+            padding: 0.35rem 0.75rem;
+            background: rgba(184, 160, 103, 0.2);
+            border-radius: 3px;
+            font-size: 0.75rem;
+            color: var(--gold-light);
+        }
+
+        /* Daily Wisdom */
+        .wisdom-section {
+            background: var(--cream);
+            text-align: center;
+        }
+
+        .wisdom-card {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem;
+            background: var(--paper);
+            border: 1px solid rgba(45, 45, 45, 0.08);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .wisdom-card::before {
+            content: '"';
+            position: absolute;
+            top: 1.5rem;
+            left: 2rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            color: var(--gold);
+            opacity: 0.2;
+            line-height: 1;
+        }
+
+        .wisdom-label {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--gold);
+            color: var(--paper);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 3px;
+            margin-bottom: 2rem;
+        }
+
+        .wisdom-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: var(--charcoal);
+        }
+
+        .wisdom-model {
+            font-size: 1rem;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .wisdom-description {
+            color: var(--charcoal-light);
+            font-size: 0.95rem;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .refresh-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--charcoal);
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--charcoal);
+        }
+
+        .refresh-btn:hover {
+            background: var(--charcoal);
+            color: var(--cream);
+        }
+
+        /* Too Hard Pile Button */
+        .too-hard-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 100;
+        }
+
+        .too-hard-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            background: var(--charcoal);
+            color: var(--cream);
+            border: none;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .too-hard-btn:hover {
+            background: var(--gold);
+            transform: scale(1.05);
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 100;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--paper);
+            border: 1px solid rgba(45, 45, 45, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--charcoal);
+            color: var(--cream);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: var(--cream);
+            padding: 4rem;
+            text-align: center;
+        }
+
+        .footer-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+            color: var(--gold-light);
+        }
+
+        .footer-attribution {
+            font-size: 0.9rem;
+            color: rgba(252, 251, 249, 0.6);
+            margin-bottom: 3rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: rgba(252, 251, 249, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(252, 251, 249, 0.1);
+            font-size: 0.8rem;
+            color: rgba(252, 251, 249, 0.5);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal {
+            background: var(--paper);
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 8px;
+            padding: 3rem;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--charcoal-light);
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--charcoal);
+        }
+
+        .modal h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-category {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal p {
+            color: var(--charcoal-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .modal h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            color: var(--charcoal);
+        }
+
+        .modal ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--charcoal-light);
+        }
+
+        .modal ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+
+        .modal-quote {
+            background: var(--cream-dark);
+            padding: 1.5rem;
+            border-left: 3px solid var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            margin: 1.5rem 0;
+        }
+
+        .related-models {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--cream-dark);
+        }
+
+        .related-models h4 {
+            margin-bottom: 1rem;
+        }
+
+        .related-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .related-tag {
+            padding: 0.4rem 0.8rem;
+            background: var(--cream-dark);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--charcoal-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .related-tag:hover {
+            background: var(--gold);
+            color: var(--paper);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            .filter-container {
+                gap: 0.5rem;
+            }
+
+            .filter-pill {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            .models-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .wisdom-card {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .wisdom-quote {
+                font-size: 1.3rem;
+            }
+
+            footer {
+                padding: 3rem 1.5rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .modal {
+                padding: 2rem 1.5rem;
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">Munger<span>.</span>Latticework</a>
+        <ul class="nav-links">
+            <li><a href="#latticework">The Latticework</a></li>
+            <li><a href="#models">All Models</a></li>
+            <li><a href="#application">Application Lab</a></li>
+            <li><a href="#wisdom">Daily Wisdom</a></li>
+        </ul>
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            Invert
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">The Complete Collection</p>
+            <h1>Master the Best of What<br>Other People Have <em>Already</em><br>Figured Out</h1>
+            <blockquote class="hero-quote">
+                "You've got to have models in your head. And you've got to array your experience—both vicarious and direct—on this latticework of models."
+            </blockquote>
+            <p class="hero-attribution">— Charlie Munger</p>
+
+            <div class="model-count">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+                <span id="total-count">100+ Mental Models</span>
+            </div>
+
+            <div class="search-container">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="M21 21l-4.35-4.35"></path>
+                </svg>
+                <input type="text" class="search-bar" id="search-input" placeholder="Search all mental models...">
+                <div class="search-results-count" id="search-results"></div>
+            </div>
+
+            <div class="filter-container" id="filter-container">
+                <button class="filter-pill active" data-filter="all">All Models</button>
+                <button class="filter-pill" data-filter="psychology">Psychology</button>
+                <button class="filter-pill" data-filter="economics">Economics</button>
+                <button class="filter-pill" data-filter="math">Mathematics</button>
+                <button class="filter-pill" data-filter="physics">Physics</button>
+                <button class="filter-pill" data-filter="biology">Biology</button>
+                <button class="filter-pill" data-filter="systems">Systems</button>
+                <button class="filter-pill" data-filter="investing">Investing</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Explore</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M19 12l-7 7-7-7"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- The Latticework Section -->
+    <section id="latticework" class="latticework-section">
+        <div class="section-header">
+            <h2>The Latticework</h2>
+            <p>Organize your thinking across disciplines. True wisdom comes from understanding how ideas connect across domains.</p>
+        </div>
+
+        <div class="disciplines-grid">
+            <div class="discipline-card" onclick="filterByCategory('psychology')">
+                <svg class="discipline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 16v-4M12 8h.01"/>
+                </svg>
+                <h3>Psychology & Misjudgment</h3>
+                <p>The 25 standard causes of human misjudgment. Understanding cognitive biases and mental tendencies.</p>
+                <span class="discipline-count">28 Models</span>
+            </div>
+
+            <div class="discipline-card" onclick="filterByCategory('economics')">
+                <svg class="discipline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+                <h3>Economics</h3>
+                <p>Incentives, markets, opportunity costs, competitive dynamics, and resource allocation.</p>
+                <span class="discipline-count">18 Models</span>
+            </div>
+
+            <div class="discipline-card" onclick="filterByCategory('math')">
+                <svg class="discipline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M4 4h16v16H4z"/>
+                    <path d="M4 12h16M12 4v16"/>
+                </svg>
+                <h3>Mathematics & Statistics</h3>
+                <p>Probability, compounding, regression to the mean, and the power of numerical thinking.</p>
+                <span class="discipline-count">15 Models</span>
+            </div>
+
+            <div class="discipline-card" onclick="filterByCategory('physics')">
+                <svg class="discipline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 1v4m0 14v4M4.22 4.22l2.83 2.83m9.9 9.9l2.83 2.83M1 12h4m14 0h4M4.22 19.78l2.83-2.83m9.9-9.9l2.83-2.83"/>
+                </svg>
+                <h3>Physics & Chemistry</h3>
+                <p>Critical mass, momentum, entropy, equilibrium, and fundamental laws of nature.</p>
+                <span class="discipline-count">14 Models</span>
+            </div>
+
+            <div class="discipline-card" onclick="filterByCategory('biology')">
+                <svg class="discipline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                    <path d="M12 8v8M8 12h8"/>
+                </svg>
+                <h3>Biology & Evolution</h3>
+                <p>Natural selection, adaptation, ecosystems, competition, and the wisdom of living systems.</p>
+                <span class="discipline-count">12 Models</span>
+            </div>
+
+            <div class="discipline-card" onclick="filterByCategory('systems')">
+                <svg class="discipline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <path d="M3 9h18M9 21V9"/>
+                </svg>
+                <h3>Systems Thinking</h3>
+                <p>Feedback loops, emergence, bottlenecks, redundancy, and complex adaptive systems.</p>
+                <span class="discipline-count">11 Models</span>
+            </div>
+
+            <div class="discipline-card" onclick="filterByCategory('investing')">
+                <svg class="discipline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M3 17l6-6 4 4L21 7"/>
+                    <path d="M14 7h7v7"/>
+                </svg>
+                <h3>Investing & Business</h3>
+                <p>Moats, margin of safety, circle of competence, and principles for capital allocation.</p>
+                <span class="discipline-count">16 Models</span>
+            </div>
+
+            <div class="discipline-card" onclick="filterByCategory('microeconomics')">
+                <svg class="discipline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <h3>Microeconomics</h3>
+                <p>Supply and demand, pricing power, competitive advantages, and market structures.</p>
+                <span class="discipline-count">10 Models</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mental Models Grid -->
+    <section id="models" class="models-section">
+        <div class="section-header">
+            <h2>The Complete Mental Models Collection</h2>
+            <p>Every mental model Munger has discussed across his speeches, writings, and Poor Charlie's Almanack.</p>
+        </div>
+
+        <div class="models-grid" id="models-grid">
+            <!-- Models will be dynamically inserted here -->
+        </div>
+    </section>
+
+    <!-- Application Lab -->
+    <section id="application" class="application-section">
+        <div class="section-header">
+            <h2>Application Lab</h2>
+            <p>Theory without practice is sterile. See how mental models combine in real-world decisions.</p>
+        </div>
+
+        <div class="applications-grid">
+            <div class="application-card">
+                <h3>Investment Case Study: The 1999 Tech Bubble</h3>
+                <p>Why Buffett and Munger passed on "sure thing" tech investments. Analyzing the dot-com bubble through Circle of Competence and Margin of Safety.</p>
+                <div class="models-used">
+                    <span>Circle of Competence</span>
+                    <span>Margin of Safety</span>
+                    <span>Social Proof</span>
+                    <span>Inversion</span>
+                </div>
+            </div>
+
+            <div class="application-card">
+                <h3>Career Decision Framework</h3>
+                <p>Should you take the promotion? Using Second-Order Thinking, Opportunity Cost, and Incentives to evaluate career moves beyond salary.</p>
+                <div class="models-used">
+                    <span>Second-Order Thinking</span>
+                    <span>Opportunity Cost</span>
+                    <span>Incentives</span>
+                    <span>Inversion</span>
+                </div>
+            </div>
+
+            <div class="application-card">
+                <h3>Business Failure Post-Mortem: Blockbuster</h3>
+                <p>Why the video rental giant failed: survivorship bias, denial, and ignoring disconfirming evidence.</p>
+                <div class="models-used">
+                    <span>Survivorship Bias</span>
+                    <span>Denial</span>
+                    <span>Confirmation Bias</span>
+                    <span>First Conclusion Bias</span>
+                </div>
+            </div>
+
+            <div class="application-card">
+                <h3>The Coca-Cola Investment Thesis</h3>
+                <p>How Munger and Buffett analyzed Coca-Cola using multiple mental models to identify an enduring competitive advantage.</p>
+                <div class="models-used">
+                    <span>Brand Power</span>
+                    <span>Social Proof</span>
+                    <span>Economies of Scale</span>
+                    <span>Compounding</span>
+                </div>
+            </div>
+
+            <div class="application-card">
+                <h3>Avoiding Enron: Red Flags of Fraud</h3>
+                <p>How applying mental models could have helped investors avoid the Enron disaster before it happened.</p>
+                <div class="models-used">
+                    <span>Incentive-Caused Bias</span>
+                    <span>Complexity</span>
+                    <span>Twaddle Tendency</span>
+                    <span>Authority Bias</span>
+                </div>
+            </div>
+
+            <div class="application-card">
+                <h3>Personal Finance: The Lollapalooza Effect</h3>
+                <p>How multiple biases combine to make people make terrible financial decisions—and how to protect yourself.</p>
+                <div class="models-used">
+                    <span>Lollapalooza Effect</span>
+                    <span>Social Proof</span>
+                    <span>Contrast Mis-reaction</span>
+                    <span>Reciprocation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Wisdom -->
+    <section id="wisdom" class="wisdom-section">
+        <div class="section-header">
+            <h2>Daily Wisdom</h2>
+            <p>One model, one insight, every day. Let the ideas compound in your mind.</p>
+        </div>
+
+        <div class="wisdom-card">
+            <span class="wisdom-label">Today's Model</span>
+            <p class="wisdom-quote" id="wisdom-quote">"Spend each day trying to be a little wiser than you were when you woke up."</p>
+            <p class="wisdom-model" id="wisdom-model">Compounding Knowledge</p>
+            <p class="wisdom-description" id="wisdom-desc">Small, consistent improvements compound over time. This applies to money—and to wisdom.</p>
+            <button class="refresh-btn" onclick="refreshWisdom()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 4v6h-6"/>
+                    <path d="M1 20v-6h6"/>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                </svg>
+                New Wisdom
+            </button>
+        </div>
+    </section>
+
+    <!-- Too Hard Pile Button -->
+    <div class="too-hard-container">
+        <button class="too-hard-btn" onclick="showTooHard()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Too Hard Pile
+        </button>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="back-to-top" onclick="scrollToTop()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-quote">"I have nothing to add."</p>
+        <p class="footer-attribution">— Charlie Munger</p>
+        <div class="footer-links">
+            <a href="#">About</a>
+            <a href="#">Poor Charlie's Almanack</a>
+            <a href="#">Reading List</a>
+            <a href="#">Contact</a>
+        </div>
+        <p class="footer-bottom">Built with intellectual curiosity. Knowledge should be free. Based on the teachings of Charlie Munger (1924-2023).</p>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+        <div class="modal" id="modal-content">
+            <button class="modal-close" onclick="closeModalBtn()">×</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        // Complete Mental Models Database
+        const allModels = [
+            // PSYCHOLOGY & HUMAN MISJUDGMENT (Munger's 25 + extras)
+            { id: 1, title: "Reward and Punishment Superresponse", category: "psychology", description: "People respond to incentives. Never underestimate the power of rewards and punishments in shaping behavior.", keyInsights: ["Incentives drive almost all behavior", "People do what they're rewarded for, not what they're told", "Bad incentives create bad outcomes, regardless of intentions"], example: "FedEx couldn't get night shift workers to finish on time until they paid by shift completed, not by hour.", quote: "Never, ever, think about something else when you should be thinking about the power of incentives.", related: ["Incentive-Caused Bias", "Principal-Agent Problem"] },
+            { id: 2, title: "Liking/Loving Tendency", category: "psychology", description: "We ignore faults in, and comply with wishes of, those we like or love. We favor people, products, and actions associated with what we like.", keyInsights: ["We distort facts to favor those we like", "We're easily influenced by people we find likeable", "Affection blinds us to faults"], example: "People buy from salespeople they like, even when competitors offer better deals.", quote: "A man is very likely to be happy with a woman he loves, and vice versa.", related: ["Halo Effect", "Association Bias"] },
+            { id: 3, title: "Disliking/Hating Tendency", category: "psychology", description: "We ignore virtues in, and distort facts about, those we dislike. We also dislike things associated with what we hate.", keyInsights: ["Hatred distorts our perception of reality", "We reject ideas from people we dislike, even good ones", "Dislike spreads to associated things and people"], example: "Political partisans dismiss good ideas simply because they come from the opposing party.", quote: "The world is not driven by greed; it's driven by envy.", related: ["In-Group Bias", "Confirmation Bias"] },
+            { id: 4, title: "Doubt-Avoidance Tendency", category: "psychology", description: "The brain rushes to remove doubt by reaching quick decisions. We crave certainty and avoid ambiguity.", keyInsights: ["Uncertainty is psychologically painful", "We make premature decisions to escape doubt", "This leads to poor choices under pressure"], example: "Jurors often make up their minds early in a trial and then filter all evidence through that conclusion.", quote: "What the human being is best at doing is interpreting all new information so that their prior conclusions remain intact.", related: ["First Conclusion Bias", "Stress-Influenced Bias"] },
+            { id: 5, title: "Inconsistency-Avoidance Tendency", category: "psychology", description: "We resist changing our habits, beliefs, and conclusions. Once we commit to an idea, we defend it fiercely.", keyInsights: ["Changing our mind feels like losing", "We protect our existing beliefs from contrary evidence", "Habits persist even when they no longer serve us"], example: "Academic professors rarely abandon theories they've championed, even when contradicting evidence emerges.", quote: "The human mind is a lot like the human egg, and the human egg has a shut-off device.", related: ["Commitment Bias", "Sunk Cost Fallacy"] },
+            { id: 6, title: "Curiosity Tendency", category: "psychology", description: "Humans have a natural drive to learn and understand. This tendency helps us acquire knowledge that aids survival.", keyInsights: ["Curiosity is a fundamental human drive", "It can be cultivated and directed productively", "Lack of curiosity leads to intellectual stagnation"], example: "Great scientists maintain childlike curiosity throughout their lives, constantly asking 'why?'", quote: "I have no special talents. I am only passionately curious.", related: ["Compounding Knowledge", "Circle of Competence"] },
+            { id: 7, title: "Kantian Fairness Tendency", category: "psychology", description: "We expect fair exchanges and become upset when we perceive unfairness. We want reciprocity in relationships.", keyInsights: ["Perceived unfairness triggers strong emotional reactions", "We expect others to follow social contracts", "Unfair treatment can destroy relationships and institutions"], example: "Employees who feel underpaid relative to peers become demotivated, regardless of absolute pay.", quote: "A civilization that tolerates a lot of unfairness will founder.", related: ["Reciprocation Tendency", "Social Proof"] },
+            { id: 8, title: "Envy/Jealousy Tendency", category: "psychology", description: "Comparing ourselves to others breeds envy. We feel diminished by others' success and possessions.", keyInsights: ["Comparison is the thief of joy", "Envy drives much economic behavior", "Social media amplifies envy through constant comparison"], example: "The most bitter academic disputes are often driven by envy of colleagues' recognition.", quote: "The world is not driven by greed; it's driven by envy.", related: ["Social Proof", "Contrast Effect"] },
+            { id: 9, title: "Reciprocation Tendency", category: "psychology", description: "We feel obligated to return favors, gifts, and concessions. This creates powerful social bonds—and manipulation opportunities.", keyInsights: ["Small gifts create disproportionate obligations", "Reciprocity is automatic and often subconscious", "Manipulation through 'free' gifts is common"], example: "Free samples at grocery stores dramatically increase sales because people feel obligated to buy.", quote: "The old rule is still in effect: 'You can always tell a man to go to hell tomorrow.'", related: ["Liking Tendency", "Social Proof"] },
+            { id: 10, title: "Influence-from-Mere-Association Tendency", category: "psychology", description: "We associate people, products, or ideas with each other based on arbitrary connections. Kill the messenger.", keyInsights: ["Messengers suffer for bad news", "Celebrities sell products through association", "Past associations color present judgments"], example: "Persian messengers were killed for bringing bad news, leading to delayed and distorted information.", quote: "Avoid being part of a weak system, and don't bring bad news if you can help it.", related: ["Halo Effect", "Liking Tendency"] },
+            { id: 11, title: "Simple Pain-Avoiding Psychological Denial", category: "psychology", description: "We deny or distort reality to avoid psychological pain. This protects us short-term but damages us long-term.", keyInsights: ["Denial is an unconscious defense mechanism", "We often deny what we most need to face", "Reality eventually asserts itself, often brutally"], example: "Parents of drug-addicted children often deny the problem until a crisis forces recognition.", quote: "If you want to help a person, you can often help them more by removing negatives than by adding positives.", related: ["Doubt-Avoidance", "Stress-Influenced Bias"] },
+            { id: 12, title: "Excessive Self-Regard Tendency", category: "psychology", description: "We overestimate our abilities, contributions, and prospects. We think we're above average in almost everything.", keyInsights: ["90% of drivers think they're above average", "We take credit for successes, blame failures on others", "Overconfidence leads to poor decisions"], example: "Most new restaurant owners believe they'll succeed despite 60% failure rates in the industry.", quote: "The idea of excessive self-regard is simple, and yet it's very underappreciated.", related: ["Dunning-Kruger Effect", "Overoptimism"] },
+            { id: 13, title: "Overoptimism Tendency", category: "psychology", description: "We systematically overestimate the likelihood of good outcomes and underestimate risks.", keyInsights: ["We believe we're luckier than average", "Optimism helps action but harms planning", "Realistic pessimism is often more useful"], example: "Entrepreneurs consistently underestimate how long projects will take and how much they'll cost.", quote: "What a man wishes, he also believes.", related: ["Planning Fallacy", "Self-Regard Tendency"] },
+            { id: 14, title: "Deprival-Superreaction Tendency", category: "psychology", description: "We react more strongly to losses than to equivalent gains. Loss aversion drives much of human behavior.", keyInsights: ["Losses hurt about 2x as much as gains feel good", "We fight harder to avoid losses than to achieve gains", "Near-misses feel almost as bad as losses"], example: "People will drive across town to save $10 on a $50 item but not on a $500 item—same $10.", quote: "A man ordinarily reacts with irrational intensity to even a small loss.", related: ["Sunk Cost Fallacy", "Status Quo Bias"] },
+            { id: 15, title: "Social-Proof Tendency", category: "psychology", description: "We look to others to determine correct behavior, especially in uncertain situations. Herding is powerful.", keyInsights: ["We follow the crowd unconsciously", "Social proof is strongest in ambiguous situations", "Manipulation through fake social proof is common"], example: "Laugh tracks increase perceived humor because we use others' laughter as a guide.", quote: "Learn how to ignore the examples from others when they are wrong.", related: ["Herding", "Authority Bias"] },
+            { id: 16, title: "Contrast-Misreaction Tendency", category: "psychology", description: "We judge things by comparison to nearby alternatives rather than by absolute merit. Context shapes perception.", keyInsights: ["A $5 accessory seems cheap next to a $50,000 car", "We're easily manipulated by anchors and contrasts", "First impressions set the standard for comparison"], example: "Real estate agents show terrible houses first to make mediocre ones look great.", quote: "The trick of getting a man to mistreat you is to first have someone else mistreat you worse.", related: ["Anchoring", "Framing Effect"] },
+            { id: 17, title: "Stress-Influence Tendency", category: "psychology", description: "Stress amplifies other psychological tendencies, both good and bad. Under pressure, we revert to habits.", keyInsights: ["Stress impairs judgment and rationality", "It can trigger either action or paralysis", "Training under stress builds useful habits"], example: "Pilots train emergency procedures until automatic because stress impairs conscious thinking.", quote: "Heavy ideology makes heavy mental impairment.", related: ["Doubt-Avoidance", "Social Proof"] },
+            { id: 18, title: "Availability-Misweighing Tendency", category: "psychology", description: "We overweight information that's easily recalled—vivid, recent, or emotional—and underweight harder-to-recall data.", keyInsights: ["Memorable events seem more likely than they are", "Media coverage distorts risk perception", "What comes to mind easily dominates judgment"], example: "Shark attacks seem common because they're vivid and newsworthy, though lightning kills more people.", quote: "The mind overweighs what is easily available.", related: ["Recency Bias", "Vividness Bias"] },
+            { id: 19, title: "Use-It-or-Lose-It Tendency", category: "psychology", description: "Skills decay without practice. Knowledge fades without use. Continuous learning is essential.", keyInsights: ["Mental skills require regular exercise", "Expertise atrophies through neglect", "Active recall beats passive review"], example: "Doctors who stop performing surgeries lose their skills surprisingly quickly.", quote: "What you do not use, you lose.", related: ["Compounding", "Curiosity Tendency"] },
+            { id: 20, title: "Drug-Misinfluence Tendency", category: "psychology", description: "Chemical substances alter judgment and behavior. Addiction destroys rationality and free will.", keyInsights: ["Substances hijack reward circuits", "Addiction is a disease, not a moral failing", "Even mild substances impair judgment"], example: "Alcohol reduces inhibitions and impairs judgment, leading to decisions sober people wouldn't make.", quote: "Don't take the first drink if you can avoid it.", related: ["Reward Superresponse", "Inconsistency-Avoidance"] },
+            { id: 21, title: "Senescence-Misinfluence Tendency", category: "psychology", description: "Aging affects cognitive abilities, but continuous learning can slow decline. Use it or lose it applies to the brain.", keyInsights: ["Mental exercise slows cognitive decline", "Expertise can compensate for reduced processing speed", "Wisdom often increases even as raw cognition declines"], example: "Older experts often outperform younger novices despite slower processing because of accumulated wisdom.", quote: "In my whole life, I have known no wise people who didn't read all the time—none, zero.", related: ["Use-It-or-Lose-It", "Compounding"] },
+            { id: 22, title: "Authority-Misinfluence Tendency", category: "psychology", description: "We defer to authority figures even when they're wrong. Experts and leaders wield disproportionate influence.", keyInsights: ["Authority can override personal judgment", "Experts are often wrong outside their field", "Hierarchies amplify this tendency"], example: "Co-pilots sometimes fail to correct obvious captain errors due to authority dynamics.", quote: "Remember that reputation and integrity are your most valuable assets—and can be lost in a heartbeat.", related: ["Social Proof", "Liking Tendency"] },
+            { id: 23, title: "Twaddle Tendency", category: "psychology", description: "Humans produce and consume vast amounts of meaningless talk. Distinguish substance from noise.", keyInsights: ["Most communication is noise, not signal", "Verbose explanations often hide ignorance", "Seek compression and clarity"], example: "Corporate jargon and buzzwords often mask a lack of real substance or clear thinking.", quote: "If you can't explain something simply, you don't understand it well enough.", related: ["Complexity Bias", "Social Proof"] },
+            { id: 24, title: "Reason-Respecting Tendency", category: "psychology", description: "People comply more when given reasons, even bad ones. 'Because' is a powerful word.", keyInsights: ["Any reason increases compliance", "Explanations satisfy our need to understand", "Even circular reasons work surprisingly well"], example: "'May I use the copier because I need to make copies?' works almost as well as a real reason.", quote: "Tell me the 'why' and I will figure out the 'how.'", related: ["Curiosity Tendency", "Authority Bias"] },
+            { id: 25, title: "Lollapalooza Tendency", category: "psychology", description: "When multiple psychological tendencies combine, they create extreme outcomes—the Lollapalooza effect.", keyInsights: ["Multiple biases compound exponentially", "Most extreme outcomes involve multiple factors", "Understanding combinations is crucial"], example: "Milgram's experiments showed authority, social proof, and commitment combining to create shocking obedience.", quote: "The combination of several tendencies acting together can produce results that a single tendency could never produce.", related: ["All psychological biases", "Systems Thinking"] },
+            { id: 26, title: "First Conclusion Bias", category: "psychology", description: "The brain tends to accept the first conclusion that fits the available evidence and then stops looking.", keyInsights: ["We anchor on initial conclusions", "Alternatives seem less plausible after we commit", "Devil's advocacy fights this tendency"], example: "Doctors often diagnose based on initial symptoms without considering alternatives.", quote: "The first principle is that you must not fool yourself—and you are the easiest person to fool.", related: ["Doubt-Avoidance", "Confirmation Bias"] },
+            { id: 27, title: "Confirmation Bias", category: "psychology", description: "We seek information that confirms our existing beliefs and ignore or dismiss contradicting evidence.", keyInsights: ["We see what we expect to see", "Contrary evidence often strengthens belief", "Actively seek disconfirming evidence"], example: "Political partisans interpret the same debate as a win for their candidate.", quote: "The most important thing is to avoid fooling yourself, and you're the easiest person to fool.", related: ["First Conclusion Bias", "Inconsistency-Avoidance"] },
+            { id: 28, title: "Hindsight Bias", category: "psychology", description: "After an event, we believe we 'knew it all along.' This prevents learning from outcomes.", keyInsights: ["The past seems more predictable than it was", "We overestimate our forecasting ability", "Keep records to fight hindsight"], example: "After market crashes, everyone claims they saw it coming—but few actually positioned for it.", quote: "In the midst of chaos, there is also opportunity.", related: ["Overoptimism", "Self-Regard Tendency"] },
+
+            // ECONOMICS
+            { id: 29, title: "Incentives", category: "economics", description: "Show me the incentive and I'll show you the outcome. People respond to what they're rewarded for.", keyInsights: ["Behavior follows incentives, not intentions", "Misaligned incentives cause most problems", "Design systems with incentives in mind"], example: "Wells Fargo employees created fake accounts because they were incentivized by account numbers.", quote: "I think I've been in the top 5% of my age cohort all my life in understanding the power of incentives, and all my life I've underestimated it.", related: ["Reward Superresponse", "Principal-Agent Problem"] },
+            { id: 30, title: "Opportunity Cost", category: "economics", description: "The cost of any choice is what you give up by not taking the next best alternative.", keyInsights: ["Every choice has a cost in foregone alternatives", "Time is the ultimate scarce resource", "Consider what else you could do with resources"], example: "Reading one book means not reading another. The cost is the knowledge foregone.", quote: "Opportunity cost is a huge filter in life. If you've got two suitors who are eager to have you, you can say no to one.", related: ["Trade-offs", "Scarcity"] },
+            { id: 31, title: "Comparative Advantage", category: "economics", description: "Even if you're better at everything, you benefit by focusing on what you're best at and trading for the rest.", keyInsights: ["Specialize in your relative strength", "Trade creates value for both parties", "Absolute advantage matters less than relative"], example: "A surgeon who's also a great typist still benefits from hiring a typist to focus on surgery.", quote: "Find out what you're best at and keep pounding away at it.", related: ["Specialization", "Circle of Competence"] },
+            { id: 32, title: "Trade-offs", category: "economics", description: "There are no solutions, only trade-offs. Everything has costs; the question is whether benefits outweigh them.", keyInsights: ["Perfect solutions don't exist", "Ignoring trade-offs leads to unintended consequences", "Make trade-offs explicit"], example: "Drug safety regulations slow drug development. Both saving lives from bad drugs and losing lives from delayed good drugs.", quote: "All you need is to know about the things that you don't know about, and then you know about them.", related: ["Opportunity Cost", "Second-Order Thinking"] },
+            { id: 33, title: "Supply and Demand", category: "economics", description: "Prices emerge from the interaction of supply and demand. Changes in either shift market equilibrium.", keyInsights: ["Prices coordinate decentralized decisions", "Supply and demand respond to price changes", "Interference often has unintended effects"], example: "Rent control reduces housing supply by making development unprofitable.", quote: "Economics is so simple that people don't understand it.", related: ["Equilibrium", "Incentives"] },
+            { id: 34, title: "Scarcity", category: "economics", description: "Resources are limited; wants are unlimited. This fundamental tension drives economic behavior.", keyInsights: ["Scarcity forces choice and trade-offs", "Perceived scarcity increases desire", "Creating artificial scarcity is a business strategy"], example: "Limited-edition products sell for premiums because scarcity increases perceived value.", quote: "The world is a competitive place, and you're not going to win by being a pushover.", related: ["Opportunity Cost", "Supply and Demand"] },
+            { id: 35, title: "Economies of Scale", category: "economics", description: "As production increases, average costs often decrease. Fixed costs spread over more units.", keyInsights: ["Scale advantages compound over time", "Scale can become a moat", "But diseconomies of scale exist too"], example: "Amazon's distribution network is more efficient than competitors because costs spread over massive volume.", quote: "The big fish gets bigger because he gets efficiencies the little fish don't get.", related: ["Network Effects", "Competitive Advantage"] },
+            { id: 36, title: "Network Effects", category: "economics", description: "A product becomes more valuable as more people use it. Creates winner-take-all dynamics.", keyInsights: ["Value increases with users (positive feedback)", "Early leadership can become permanent", "Networks create powerful moats"], example: "Facebook is valuable because everyone else is on it. Switching means leaving your social graph.", quote: "The big winners are created by combination effects.", related: ["Economies of Scale", "Critical Mass"] },
+            { id: 37, title: "Creative Destruction", category: "economics", description: "Innovation destroys existing industries while creating new ones. Change is constant and inevitable.", keyInsights: ["Incumbents are always vulnerable", "The forces of change are relentless", "Adapt or die applies to companies and skills"], example: "Smartphones destroyed camera companies, GPS device makers, MP3 players, and are disrupting banks.", quote: "The iron law of nature is: you get what you reward for.", related: ["Adaptability", "Second-Order Thinking"] },
+            { id: 38, title: "Deadweight Loss", category: "economics", description: "Taxes, subsidies, and price controls create inefficiencies—value destroyed that benefits no one.", keyInsights: ["Interventions often have hidden costs", "Efficiency losses can exceed redistributed gains", "Consider total social cost, not just transfers"], example: "A tax on widgets reduces both buyer surplus and seller profits, plus destroys some transactions entirely.", quote: "Everything should be made as simple as possible, but not simpler.", related: ["Supply and Demand", "Unintended Consequences"] },
+            { id: 39, title: "Moral Hazard", category: "economics", description: "When insured against risk, people take more risks. Protection changes behavior.", keyInsights: ["Insurance encourages the insured behavior", "Bailouts encourage risky behavior", "Design systems to align incentives"], example: "Banks take excessive risks knowing governments will bail them out if they fail.", quote: "The world is not driven by greed; it's driven by envy.", related: ["Incentives", "Principal-Agent Problem"] },
+            { id: 40, title: "Adverse Selection", category: "economics", description: "Information asymmetry causes the worst risks to seek coverage, driving up costs for everyone.", keyInsights: ["Hidden information distorts markets", "Good risks opt out, bad risks opt in", "Markets can collapse through adverse selection"], example: "Only sick people buy health insurance if it's optional, driving premiums up until healthy people can't afford it.", quote: "Mimicry is very dangerous because you can find yourself mimicking the wrong model.", related: ["Asymmetric Information", "Principal-Agent Problem"] },
+            { id: 41, title: "Principal-Agent Problem", category: "economics", description: "When someone acts on your behalf, their interests may differ from yours. Alignment is hard.", keyInsights: ["Agents pursue their own interests", "Monitoring is costly and imperfect", "Design incentives for alignment"], example: "Financial advisors may recommend products that pay them higher commissions rather than what's best for clients.", quote: "Show me the incentive and I'll show you the outcome.", related: ["Incentives", "Moral Hazard"] },
+            { id: 42, title: "Externalities", category: "economics", description: "Actions affect third parties who didn't choose to be involved. Positive and negative externalities exist.", keyInsights: ["Private decisions have social consequences", "Markets don't price externalities correctly", "Solutions include taxes, subsidies, or property rights"], example: "A factory pollutes a river, imposing costs on downstream fishermen who weren't part of the transaction.", quote: "A great business has some significant advantages that make it very difficult for competitors to erode those advantages.", related: ["Tragedy of the Commons", "Second-Order Thinking"] },
+            { id: 43, title: "Tragedy of the Commons", category: "economics", description: "Shared resources get overused because individual incentives diverge from collective welfare.", keyInsights: ["Common property invites abuse", "Solutions include privatization or regulation", "Applies to fisheries, grazing land, and more"], example: "Ocean fish stocks collapse because each fisherman benefits from catching more while sharing the cost with all.", quote: "There is no way that you can take out more than you put in over time.", related: ["Externalities", "Incentives"] },
+            { id: 44, title: "Gresham's Law", category: "economics", description: "Bad money drives out good. When two currencies circulate, people hoard the more valuable one.", keyInsights: ["People spend inferior currency first", "Quality degrades in some competitive systems", "Applies beyond money to markets and standards"], example: "When debased coins circulate with pure ones, people hoard the pure coins and spend the debased ones.", quote: "In some situations, the worst elements will dominate.", related: ["Adverse Selection", "Incentives"] },
+            { id: 45, title: "Specialization", category: "economics", description: "Division of labor increases productivity. Focus enables excellence.", keyInsights: ["Specialization creates efficiency gains", "But over-specialization creates fragility", "Balance depth with breadth"], example: "Assembly lines with specialized workers produce cars far faster than if one person built each car.", quote: "You don't have to be brilliant, only a little bit wiser than the other guys, on average, for a long time.", related: ["Comparative Advantage", "Economies of Scale"] },
+            { id: 46, title: "Marginal Thinking", category: "economics", description: "Decisions should be based on marginal (additional) costs and benefits, not averages or totals.", keyInsights: ["Sunk costs are irrelevant to marginal decisions", "Compare incremental cost to incremental benefit", "Average costs can mislead"], example: "An airline should sell empty seats for any price above marginal cost, even if below average cost.", quote: "The iron law of the marketplace is: you can't be worth more than you're willing to pay.", related: ["Opportunity Cost", "Sunk Cost"] },
+
+            // MATHEMATICS & PROBABILITY
+            { id: 47, title: "Compounding", category: "math", description: "Small, consistent growth creates enormous results over time. The eighth wonder of the world.", keyInsights: ["Time is the friend of the good business", "Interrupting compounding is costly", "Applies to money, knowledge, and relationships"], example: "At 10% annual returns, money doubles every 7 years. $1,000 becomes $17,449 in 30 years.", quote: "Compound interest is the eighth wonder of the world. He who understands it, earns it; he who doesn't, pays it.", related: ["Time Value", "Patience"] },
+            { id: 48, title: "Probability Thinking", category: "math", description: "Think in probabilities, not certainties. Most outcomes are distributions, not point estimates.", keyInsights: ["Few things are certain; most are probable", "Estimate base rates before adjusting", "Expected value matters, not just outcomes"], example: "A 90% chance of success isn't certainty. One in ten such bets will fail.", quote: "The best thing about probabilities is that you can update them.", related: ["Expected Value", "Base Rates"] },
+            { id: 49, title: "Bayes' Theorem", category: "math", description: "Update beliefs systematically when new evidence arrives. Prior probability + new evidence = updated probability.", keyInsights: ["Start with base rates", "Update incrementally with new information", "Avoid overweighting dramatic new evidence"], example: "A positive medical test means little if the disease is rare and the test has false positives.", quote: "The more you know, the more you can understand.", related: ["Probability", "Base Rates"] },
+            { id: 50, title: "Law of Large Numbers", category: "math", description: "As sample size increases, observed averages converge to expected values. Small samples deceive.", keyInsights: ["Small samples are unreliable", "Variance decreases with sample size", "Beware conclusions from limited data"], example: "A coin might show 7 heads in 10 flips. Over 10,000 flips, it will approach 50%.", quote: "I'm not so interested in how many angels can dance on the head of a pin.", related: ["Regression to Mean", "Sampling"] },
+            { id: 51, title: "Regression to the Mean", category: "math", description: "Extreme performances tend to be followed by more average ones. Luck fades; skill persists.", keyInsights: ["Extremes are often partly luck", "Don't extrapolate outliers", "Skill shows in consistency, not peaks"], example: "Rookie of the Year winners often have disappointing second seasons—some of year one was luck.", quote: "Over the long term, the future is never as good as your hope or as bad as your fear.", related: ["Law of Large Numbers", "Base Rates"] },
+            { id: 52, title: "Power Laws", category: "math", description: "In many systems, a few items dominate. The 80/20 rule. Winners take most.", keyInsights: ["Distributions are often highly skewed", "Focus on the vital few, not trivial many", "Small differences in inputs create huge differences in outputs"], example: "20% of customers generate 80% of revenue. A few employees create most value.", quote: "The big money is not in the buying and the selling, but in the waiting.", related: ["Pareto Principle", "Network Effects"] },
+            { id: 53, title: "Fat Tails", category: "math", description: "Extreme events are more common than normal distributions suggest. Black swans matter.", keyInsights: ["Rare events aren't as rare as models suggest", "Consequences of extremes dwarf typical events", "Standard risk models underestimate tail risk"], example: "Financial crises happen more often than 'once in a million years' models predict.", quote: "Risk is not the same thing as volatility.", related: ["Power Laws", "Margin of Safety"] },
+            { id: 54, title: "Inversion", category: "math", description: "Solve problems backward. Instead of asking how to succeed, ask how to fail—then avoid those things.", keyInsights: ["It's often easier to avoid stupidity than achieve brilliance", "Negative knowledge is powerful", "Invert, always invert"], example: "To have a happy marriage, list all the ways marriages fail and avoid them.", quote: "All I want to know is where I'm going to die, so I'll never go there.", related: ["Pre-mortem Analysis", "Second-Order Thinking"] },
+            { id: 55, title: "Margin of Safety", category: "math", description: "Build buffers between your estimates and reality. Leave room for error. Assume you're wrong.", keyInsights: ["The more uncertain, the larger the margin needed", "It's better to be roughly right than precisely wrong", "Optimism kills; pessimism survives"], example: "If you think a bridge can hold 10 tons, design it for 15. Engineers do this; investors should too.", quote: "The purpose of the margin of safety is to render the forecast unnecessary.", related: ["Fat Tails", "Uncertainty"] },
+            { id: 56, title: "Expected Value", category: "math", description: "The probability-weighted average of all possible outcomes. Make decisions that maximize expected value.", keyInsights: ["Probability × payoff across all outcomes", "High probability of small gain vs. low probability of large gain", "Consider the full distribution"], example: "A bet with 80% chance of winning $100 and 20% chance of losing $300 has negative expected value (-$20).", quote: "Take a simple idea and take it seriously.", related: ["Probability", "Risk Assessment"] },
+            { id: 57, title: "Base Rates", category: "math", description: "Start with the general probability before considering specific factors. Most ignore base rates.", keyInsights: ["What happens to people like this in general?", "Specific information rarely overrides base rates dramatically", "Beware the base rate fallacy"], example: "Most new restaurants fail. A great concept doesn't change the base rate much.", quote: "If you have a strong idea of what's a reasonable expectation, you won't get fooled as easily.", related: ["Bayes' Theorem", "Regression to Mean"] },
+            { id: 58, title: "Correlation vs. Causation", category: "math", description: "Two things moving together doesn't mean one causes the other. Correlation is not causation.", keyInsights: ["Spurious correlations are everywhere", "Third variables often explain both", "Experiments establish causation; observation doesn't"], example: "Ice cream sales and drowning deaths correlate. Summer (heat) causes both.", quote: "The ability to destroy your ideas rapidly instead of slowly when the occasion demands it is a great aid.", related: ["Scientific Method", "Critical Thinking"] },
+            { id: 59, title: "Sample Size", category: "math", description: "Small samples are unreliable. Statistical significance requires adequate sample sizes.", keyInsights: ["Anecdotes aren't data", "Variance is huge in small samples", "Require larger samples for rare events"], example: "A fund manager beating the market for 3 years tells you little. 20 years of outperformance is meaningful.", quote: "Don't confuse correlation and causation.", related: ["Law of Large Numbers", "Regression to Mean"] },
+            { id: 60, title: "Permutations and Combinations", category: "math", description: "Understanding how things can be arranged and selected underlies probability calculations.", keyInsights: ["Order matters in permutations, not in combinations", "Small changes in constraints massively change outcomes", "Complexity explodes with variables"], example: "A 4-digit PIN has 10,000 combinations. A 6-digit PIN has 1,000,000.", quote: "The beauty of mathematics only shows itself to more patient followers.", related: ["Probability", "Compounding"] },
+            { id: 61, title: "Algebraic Thinking", category: "math", description: "Express problems mathematically. Isolate unknowns. Solve systematically.", keyInsights: ["Translate words to equations", "Manipulation reveals relationships", "Check solutions against original problem"], example: "If profit = revenue - cost, and you want to double profit, you can either double revenue or halve costs.", quote: "You can always tell a man to go to hell tomorrow.", related: ["Systems Thinking", "First Principles"] },
+
+            // PHYSICS & CHEMISTRY
+            { id: 62, title: "Critical Mass", category: "physics", description: "Systems often require a threshold of input before they produce any output. Then things happen fast.", keyInsights: ["Below threshold, nothing happens", "Above threshold, cascade effects", "Identify the critical mass for your goals"], example: "A nuclear reaction requires critical mass. A social movement requires critical mass of supporters.", quote: "The big money is not in the buying and the selling but in the waiting.", related: ["Tipping Points", "Network Effects"] },
+            { id: 63, title: "Equilibrium", category: "physics", description: "Systems tend toward balance. Forces create counter-forces. Stability emerges from opposing pressures.", keyInsights: ["Markets tend toward equilibrium (but may never reach it)", "Disequilibrium creates opportunity", "New forces disrupt old equilibria"], example: "Prices rise until supply meets demand, then stabilize (until something changes).", quote: "All intelligent investing is value investing.", related: ["Supply and Demand", "Homeostasis"] },
+            { id: 64, title: "Momentum", category: "physics", description: "Objects in motion tend to stay in motion. Trends persist until forces stop them.", keyInsights: ["Starting requires more force than continuing", "Stopping momentum is hard", "Build momentum deliberately"], example: "Successful companies build momentum that carries them through challenges.", quote: "The chains of habit are too light to be felt until they are too heavy to be broken.", related: ["Inertia", "Compounding"] },
+            { id: 65, title: "Inertia", category: "physics", description: "Objects at rest tend to stay at rest. Existing states persist without external force.", keyInsights: ["Default options dominate behavior", "Change requires energy", "Leverage inertia or overcome it"], example: "Employees tend to stay in their current jobs—switching requires overcoming inertia.", quote: "The first rule is not to fool yourself—and you are the easiest person to fool.", related: ["Momentum", "Status Quo Bias"] },
+            { id: 66, title: "Entropy", category: "physics", description: "Systems naturally move toward disorder. Maintenance requires continuous effort.", keyInsights: ["Order decays without energy input", "Relationships, skills, and organizations all decay", "Fight entropy or accept decline"], example: "A house deteriorates without maintenance. So does a business without attention.", quote: "In my whole life, I have known no wise people who didn't read all the time.", related: ["Maintenance", "Second Law of Thermodynamics"] },
+            { id: 67, title: "Activation Energy", category: "physics", description: "Reactions require initial energy to start, even if they release energy overall.", keyInsights: ["Starting is often the hardest part", "Reduce activation energy to encourage action", "Catalysts lower activation energy"], example: "Exercise releases endorphins but requires activation energy to start. Make starting easier.", quote: "If you want to succeed, you want to arrange all your options correctly.", related: ["Momentum", "Habit Formation"] },
+            { id: 68, title: "Catalysts", category: "physics", description: "Substances that speed up reactions without being consumed. They lower activation energy.", keyInsights: ["Catalysts enable otherwise impossible reactions", "Find catalysts for change in organizations", "A single catalyst can transform systems"], example: "A respected leader endorsing an idea can catalyze organizational change that was previously impossible.", quote: "A great business at a fair price is superior to a fair business at a great price.", related: ["Activation Energy", "Critical Mass"] },
+            { id: 69, title: "Leverage", category: "physics", description: "Small inputs create large outputs through mechanical advantage. Applies to finance and ideas.", keyInsights: ["Leverage amplifies both gains and losses", "Financial leverage increases risk", "Intellectual leverage (ideas) is safest"], example: "A 10:1 leveraged investment can double with 10% gain—or lose everything with 10% loss.", quote: "It's not that I'm so smart, it's just that I stay with problems longer.", related: ["Compounding", "Risk"] },
+            { id: 70, title: "Autocatalysis", category: "physics", description: "Processes that accelerate themselves. Success breeds success in a reinforcing loop.", keyInsights: ["Positive feedback loops can explode", "Early advantages compound", "Watch for autocatalytic dynamics"], example: "A popular song gets more radio play, which makes it more popular, which gets more play...", quote: "The best armor of old age is a well-spent life preceding it.", related: ["Compounding", "Network Effects"] },
+            { id: 71, title: "Friction", category: "physics", description: "Resistance that slows motion. In business, friction includes transaction costs, bureaucracy, and barriers.", keyInsights: ["Remove friction to increase action", "Add friction to discourage unwanted behavior", "Small frictions compound to large effects"], example: "Amazon's one-click ordering removes friction. Each click lost costs sales.", quote: "Simplicity is the ultimate sophistication.", related: ["Activation Energy", "Transaction Costs"] },
+            { id: 72, title: "Viscosity", category: "physics", description: "Resistance to flow. Some systems move slowly regardless of force applied.", keyInsights: ["Some changes take time regardless of effort", "High-viscosity systems resist rapid change", "Patience required for viscous systems"], example: "Corporate culture is viscous—it resists quick change even with strong leadership.", quote: "You can't produce a baby in one month by getting nine women pregnant.", related: ["Inertia", "Momentum"] },
+            { id: 73, title: "Half-Life", category: "physics", description: "The time for half of something to decay. Applies to knowledge, relationships, and memory.", keyInsights: ["All knowledge decays at different rates", "Some knowledge is evergreen; some expires quickly", "Prioritize long-half-life knowledge"], example: "Today's programming languages have short half-lives. Basic logic has a long half-life.", quote: "Learn to love the process and you will love the result.", related: ["Entropy", "Compounding"] },
+            { id: 74, title: "Relativity", category: "physics", description: "Everything is relative to the observer's frame of reference. Context determines perception.", keyInsights: ["There's no absolute reference point", "Different perspectives are all valid", "Frame of reference determines measurement"], example: "Whether a business is 'expensive' depends on your expected return, time horizon, and alternatives.", quote: "I never allow myself to have an opinion on anything that I don't know the other side's argument better than they do.", related: ["Contrast Effect", "Framing"] },
+            { id: 75, title: "Reciprocity (Physics)", category: "physics", description: "For every action, there's an equal and opposite reaction. Actions create consequences.", keyInsights: ["All actions have reactions", "Plan for responses to your actions", "Systems respond to interventions"], example: "Raising prices may increase revenue but may also drive customers to competitors.", quote: "Invert, always invert.", related: ["Second-Order Effects", "Equilibrium"] },
+
+            // BIOLOGY & EVOLUTION
+            { id: 76, title: "Natural Selection", category: "biology", description: "Organisms that best adapt to their environment survive and reproduce. Applies to ideas and businesses.", keyInsights: ["Fitness is context-dependent", "What works today may fail tomorrow", "Competition drives adaptation"], example: "Businesses that adapt to market changes survive; those that don't, fail—regardless of past success.", quote: "It's not the strongest species that survive, nor the most intelligent, but the ones most responsive to change.", related: ["Adaptation", "Competition"] },
+            { id: 77, title: "Adaptation", category: "biology", description: "Organisms evolve to fit their environment. Successful entities adapt to changing conditions.", keyInsights: ["Adaptation is continuous, not one-time", "Over-adaptation to current conditions creates fragility", "Maintain adaptive capacity"], example: "Kodak was perfectly adapted to film photography but couldn't adapt to digital.", quote: "The reasonable man adapts himself to the world; the unreasonable one persists in trying to adapt the world to himself.", related: ["Natural Selection", "Resilience"] },
+            { id: 78, title: "Red Queen Effect", category: "biology", description: "You must keep running just to stay in place. Continuous improvement is required to maintain position.", keyInsights: ["Standing still means falling behind", "Competition is relentless", "Improvement must exceed competitors' rate"], example: "Companies must continuously innovate because competitors are also improving.", quote: "In this world, you must run as fast as you can just to stay in place.", related: ["Competition", "Natural Selection"] },
+            { id: 79, title: "Ecosystems", category: "biology", description: "Organisms interact in complex webs. Actions ripple through interconnected systems.", keyInsights: ["Everything is connected", "Removing one element affects all others", "Healthy ecosystems have diversity and redundancy"], example: "Removing wolves from Yellowstone changed vegetation, rivers, and dozens of other species.", quote: "One of the most important things in business is to be aware of the whole ecosystem.", related: ["Systems Thinking", "Networks"] },
+            { id: 80, title: "Niches", category: "biology", description: "Organisms occupy specific roles in ecosystems. Success often comes from finding and dominating a niche.", keyInsights: ["Specialized niches reduce competition", "Niche leaders often outperform generalists", "But niches can disappear"], example: "Small businesses thrive by serving needs too small for large competitors to address profitably.", quote: "It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price.", related: ["Specialization", "Competition"] },
+            { id: 81, title: "Self-Preservation", category: "biology", description: "Organisms prioritize survival. Self-interest is a fundamental motivator across all life.", keyInsights: ["Survival instincts are powerful and automatic", "Organizations also prioritize self-preservation", "Incentives must account for self-interest"], example: "Employees protect their jobs even when it conflicts with organizational goals.", quote: "It's not greed that drives the world, but envy.", related: ["Incentives", "Evolution"] },
+            { id: 82, title: "Replication", category: "biology", description: "Life reproduces. Successful strategies, ideas, and designs get copied and spread.", keyInsights: ["Success gets imitated", "Replication with variation drives evolution", "Protect successful formulas from copying"], example: "Successful business models get copied. Uber inspired dozens of 'Uber for X' startups.", quote: "Good ideas have to be repeated over and over again.", related: ["Natural Selection", "Network Effects"] },
+            { id: 83, title: "Cooperation", category: "biology", description: "Many organisms benefit from working together. Cooperation can outperform competition.", keyInsights: ["Cooperation creates non-zero-sum outcomes", "Repeated games favor cooperation", "Build reputation for cooperation"], example: "Cells cooperate to form organisms. Companies cooperate in supply chains.", quote: "The highest form that civilization can reach is a seamless web of deserved trust.", related: ["Game Theory", "Trust"] },
+            { id: 84, title: "Symbiosis", category: "biology", description: "Different species living together for mutual benefit. Partnerships can create value for all parties.", keyInsights: ["Find mutually beneficial relationships", "Symbiosis can be obligate or facultative", "Partnerships often outperform competition"], example: "Apple and app developers have a symbiotic relationship—both benefit from the other's success.", quote: "You want to associate with people who are the kind of person you'd like to be.", related: ["Cooperation", "Ecosystems"] },
+            { id: 85, title: "Emergence", category: "biology", description: "Complex behaviors arise from simple rules and interactions. The whole is more than the sum of parts.", keyInsights: ["Complexity emerges from simplicity", "You can't predict emergent properties from parts", "Simple rules can create sophisticated systems"], example: "Consciousness emerges from neurons. Markets emerge from individual transactions.", quote: "The whole is more than the sum of its parts.", related: ["Systems Thinking", "Complexity"] },
+            { id: 86, title: "Homeostasis", category: "biology", description: "Systems maintain internal stability through feedback loops. Bodies and organizations self-regulate.", keyInsights: ["Systems resist change to maintain stability", "Feedback loops enable self-regulation", "Disrupting homeostasis requires sustained effort"], example: "The body maintains constant temperature. Companies maintain cultural norms.", quote: "In the short run, the market is a voting machine but in the long run, it is a weighing machine.", related: ["Feedback Loops", "Equilibrium"] },
+            { id: 87, title: "Carrying Capacity", category: "biology", description: "Environments can only support limited populations. Growth has limits.", keyInsights: ["Resources are finite", "Exceeding carrying capacity causes collapse", "Sustainable growth respects limits"], example: "Markets can only support so many competitors. Most will fail as carrying capacity is reached.", quote: "There's no way to get rich quick.", related: ["Scarcity", "Limits to Growth"] },
+
+            // SYSTEMS THINKING
+            { id: 88, title: "Feedback Loops", category: "systems", description: "Outputs become inputs. Positive loops amplify; negative loops stabilize.", keyInsights: ["Positive feedback leads to exponential change", "Negative feedback creates stability", "Identify loops to understand system behavior"], example: "Customer satisfaction leads to referrals (positive feedback) but high prices reduce sales (negative feedback).", quote: "The key to investing is having a philosophy that can help you to understand what you're doing.", related: ["Homeostasis", "Compounding"] },
+            { id: 89, title: "Bottlenecks", category: "systems", description: "Systems are limited by their weakest link. Improving non-bottlenecks doesn't improve the system.", keyInsights: ["Find and fix bottlenecks first", "Bottlenecks shift after improvement", "Over-capacity elsewhere is waste"], example: "A factory's output is limited by its slowest machine. Speeding up other machines doesn't help.", quote: "In the long run, the amount of intelligence you have doesn't matter.", related: ["Theory of Constraints", "Leverage"] },
+            { id: 90, title: "Redundancy", category: "systems", description: "Backup systems provide resilience. Critical systems need multiple fail-safes.", keyInsights: ["Redundancy costs money but provides insurance", "Single points of failure are dangerous", "Balance efficiency and resilience"], example: "Airplanes have multiple redundant systems. If one fails, others take over.", quote: "Risk comes from not knowing what you're doing.", related: ["Margin of Safety", "Resilience"] },
+            { id: 91, title: "Second-Order Effects", category: "systems", description: "Actions have consequences beyond their immediate effects. Think through the chain of reactions.", keyInsights: ["First-order effects are obvious; second-order often aren't", "Unintended consequences dominate long-term", "Ask 'and then what?' repeatedly"], example: "Prohibition reduced drinking (first-order) but created organized crime (second-order).", quote: "Whenever you think something or some person is ruining your life, it's you. A victimization mentality is so debilitating.", related: ["Unintended Consequences", "Systems Thinking"] },
+            { id: 92, title: "Tight Coupling", category: "systems", description: "In tightly coupled systems, failures cascade quickly. Slack provides safety.", keyInsights: ["Tight coupling increases efficiency but reduces resilience", "Loosely coupled systems fail gracefully", "Build slack into critical systems"], example: "Just-in-time manufacturing is efficient but fragile—any disruption halts production.", quote: "The more hard lessons you can learn vicariously rather than through your own hard experience, the better.", related: ["Redundancy", "Resilience"] },
+            { id: 93, title: "Scale Effects", category: "systems", description: "Properties change with scale. What works at one size may fail at another.", keyInsights: ["Not everything scales linearly", "Some things work only at certain scales", "Test assumptions at different scales"], example: "An ant can carry 50x its weight. If scaled to human size, its legs would break under its own weight.", quote: "The more I learn, the more I learn how much I don't know.", related: ["Economies of Scale", "Non-linearity"] },
+            { id: 94, title: "Margins", category: "systems", description: "Systems often operate at the margin. Small changes at the margin can have large effects.", keyInsights: ["Marginal changes often matter most", "Systems are sensitive at boundaries", "Focus on margins for maximum impact"], example: "An airline at 90% capacity barely breaks even. At 95%, it's highly profitable. 5% swing is crucial.", quote: "You can't just be a one-idea person.", related: ["Marginal Thinking", "Leverage"] },
+            { id: 95, title: "Churn", category: "systems", description: "Continuous turnover of elements within stable-seeming systems. Change underneath stability.", keyInsights: ["Stable averages hide individual changes", "High churn systems have different dynamics", "Consider both aggregate and individual levels"], example: "The stock market stays roughly the same, but individual stock positions change dramatically over time.", quote: "The difference between successful people and really successful people is that really successful people say no to almost everything.", related: ["Equilibrium", "Natural Selection"] },
+            { id: 96, title: "Algorithms", category: "systems", description: "Step-by-step procedures for solving problems. Systemize decisions to improve consistency.", keyInsights: ["Algorithms reduce cognitive load", "Consistent processes beat ad-hoc decisions", "Build and refine your own algorithms"], example: "Checklists are simple algorithms that dramatically reduce errors in surgery and aviation.", quote: "Develop into a learning machine.", related: ["Mental Models", "Checklists"] },
+            { id: 97, title: "Irreversibility", category: "systems", description: "Some decisions can't be undone. Treat irreversible decisions differently from reversible ones.", keyInsights: ["Be cautious with one-way doors", "Reversible decisions can be made quickly", "Know which type you're facing"], example: "Selling a business is usually irreversible. Pricing can be changed. Treat these differently.", quote: "In the short run, the market is a voting machine. In the long run, it's a weighing machine.", related: ["Margin of Safety", "Decision Making"] },
+            { id: 98, title: "Hysteresis", category: "systems", description: "Systems depend on their history. The path to the current state affects the state itself.", keyInsights: ["Path dependence matters", "You can't always reverse-engineer current state from inputs", "History constrains future options"], example: "A stretched rubber band doesn't return to exactly its original shape. Organizations have similar 'memory.'", quote: "The best time to plant a tree was 20 years ago. The second best time is now.", related: ["Path Dependence", "Momentum"] },
+
+            // INVESTING & BUSINESS
+            { id: 99, title: "Circle of Competence", category: "investing", description: "Know what you know and what you don't. Stay within your circle for important decisions.", keyInsights: ["The boundary matters more than the size", "Expand deliberately over time", "Admitting ignorance is strength"], example: "Buffett avoided tech for decades—not because it was bad, but because it was outside his circle.", quote: "Know the edge of your competence. That's a very hard thing to do.", related: ["Dunning-Kruger", "Specialization"] },
+            { id: 100, title: "Moats", category: "investing", description: "Durable competitive advantages that protect businesses from competition. Look for wide moats.", keyInsights: ["Moats protect profits from competition", "Moats can erode over time", "Types: brand, switching costs, network effects, cost advantages"], example: "Coca-Cola's brand, distribution network, and scale create a moat that competitors can't easily cross.", quote: "In business, I look for economic castles protected by unbreachable moats.", related: ["Competitive Advantage", "Network Effects"] },
+            { id: 101, title: "Intrinsic Value", category: "investing", description: "The actual value of a business based on future cash flows. Price and value are different things.", keyInsights: ["Price is what you pay; value is what you get", "Intrinsic value is hard to calculate precisely", "Margin between price and value creates opportunity"], example: "A stock trading at $50 might be worth $100 if future cash flows are higher than the market expects.", quote: "Price is what you pay. Value is what you get.", related: ["Margin of Safety", "Discounted Cash Flow"] },
+            { id: 102, title: "Mr. Market", category: "investing", description: "The market is an emotional partner who offers to buy or sell daily. His moods shouldn't affect your judgment.", keyInsights: ["Mr. Market is there to serve you, not guide you", "Take advantage of his irrationality", "Ignore him when his prices are silly"], example: "When markets crash, Mr. Market offers great companies at silly prices. That's opportunity, not risk.", quote: "Mr. Market is there to serve you, not guide you. If he shows up in a bad mood, you're free to ignore him.", related: ["Social Proof", "Volatility"] },
+            { id: 103, title: "Float", category: "investing", description: "Money held temporarily before it must be paid out. Insurance companies have float; so do other businesses.", keyInsights: ["Float is like an interest-free loan", "Cost of float determines its value", "Negative-cost float is valuable capital"], example: "Insurance premiums received today don't get paid as claims until later—the interim is investable float.", quote: "Float has been our most important source of funding.", related: ["Leverage", "Time Value"] },
+            { id: 104, title: "Capital Allocation", category: "investing", description: "Deciding where to deploy capital for the best returns. The most important job of management.", keyInsights: ["Good operators aren't always good capital allocators", "Opportunity cost applies to capital", "Reinvestment vs. dividends vs. acquisitions"], example: "Should a company reinvest profits, buy back stock, pay dividends, or make acquisitions? Each has different returns.", quote: "The job of the CEO is to allocate capital and develop a great culture.", related: ["Opportunity Cost", "Return on Capital"] },
+            { id: 105, title: "Skin in the Game", category: "investing", description: "People make better decisions when they bear the consequences. Alignment comes from shared risk.", keyInsights: ["Talk is cheap; commitment is costly", "Look for managers who own stock", "Avoid advisors without skin in the game"], example: "Pilots have skin in the game (they fly on the plane). Politicians often don't have skin in their policy games.", quote: "If you can't bear a little skin in the game, you ought to forget about the game.", related: ["Incentives", "Principal-Agent Problem"] },
+            { id: 106, title: "Switching Costs", category: "investing", description: "The cost of changing from one product to another. High switching costs lock in customers.", keyInsights: ["Switching costs create customer stickiness", "Include time, money, learning, and relationships", "Can be created deliberately"], example: "Switching from Microsoft Office to competitors requires retraining and file conversion—high switching costs.", quote: "I try to invest in businesses that are so wonderful that an idiot could run them.", related: ["Moats", "Lock-in"] },
+            { id: 107, title: "Brand Value", category: "investing", description: "The premium people pay for a name they trust. Brands compress decision-making.", keyInsights: ["Brands reduce buyer's risk and search costs", "Brand damage is hard to repair", "Strong brands justify premium pricing"], example: "Coca-Cola sells flavored sugar water at massive premiums because of brand value.", quote: "A great business has some significant advantages that make it very difficult for competitors to erode those advantages.", related: ["Moats", "Trust"] },
+            { id: 108, title: "Asset-Light Business Models", category: "investing", description: "Businesses that generate high returns without heavy capital investment. Capital-light is usually better.", keyInsights: ["Asset-light businesses scale more easily", "They require less reinvestment", "Often have higher returns on capital"], example: "Software companies need minimal assets compared to factories. They can grow without proportional capital.", quote: "The ideal business is one that earns very high returns on capital and that keeps using lots of capital at those high returns.", related: ["Return on Capital", "Scalability"] },
+            { id: 109, title: "Working Capital", category: "investing", description: "The money needed to run day-to-day operations. Efficient working capital management frees cash.", keyInsights: ["Negative working capital is ideal", "Collect fast, pay slow", "Working capital requirements affect growth"], example: "Amazon collects from customers before paying suppliers—negative working capital funds growth.", quote: "Cash is to a business as oxygen is to an individual.", related: ["Cash Flow", "Float"] },
+            { id: 110, title: "Pricing Power", category: "investing", description: "The ability to raise prices without losing customers. The single best indicator of a great business.", keyInsights: ["Pricing power reflects true competitive advantage", "Test: can you raise prices 10% without losing customers?", "Lack of pricing power indicates commodity status"], example: "Apple can charge premium prices for iPhones because of brand, ecosystem, and perceived quality.", quote: "The single most important decision in evaluating a business is pricing power.", related: ["Moats", "Brand Value"] },
+            { id: 111, title: "Operating Leverage", category: "investing", description: "Fixed costs mean that additional revenue drops mostly to profit. High leverage amplifies gains and losses.", keyInsights: ["High fixed costs = high operating leverage", "Leverage works both ways", "Revenue growth is more impactful with high leverage"], example: "A software company with mostly fixed costs sees 90%+ of incremental revenue become profit.", quote: "Operating leverage is a wonderful thing in good times.", related: ["Economies of Scale", "Margin"] },
+            { id: 112, title: "Counterparty Risk", category: "investing", description: "The risk that the other party in a transaction won't fulfill their obligation.", keyInsights: ["Chain is only as strong as weakest link", "Diversify counterparties", "Collateral reduces counterparty risk"], example: "An insurance policy is worthless if the insurer can't pay claims. Check counterparty strength.", quote: "Risk comes from not knowing what you're doing.", related: ["Credit Risk", "Margin of Safety"] },
+            { id: 113, title: "Time Value of Money", category: "investing", description: "A dollar today is worth more than a dollar tomorrow. Future cash flows must be discounted.", keyInsights: ["Discounting converts future to present value", "Higher discount rates reduce present value", "Time horizon matters enormously"], example: "$100 in 10 years at 10% discount rate is worth only $38.55 today.", quote: "The big money is not in the buying and selling but in the waiting.", related: ["Compounding", "Discounted Cash Flow"] },
+            { id: 114, title: "Sunk Cost", category: "investing", description: "Money already spent can't be recovered. Don't let past investments trap you in bad decisions.", keyInsights: ["Sunk costs are irrelevant to future decisions", "But our psychology fights this", "Ask: what would I do if starting fresh?"], example: "Continuing a failing project because you've already invested $1M is sunk cost fallacy.", quote: "The most important thing to do if you find yourself in a hole is to stop digging.", related: ["Opportunity Cost", "Marginal Thinking"] },
+
+            // MICROECONOMICS
+            { id: 115, title: "Price Discrimination", category: "microeconomics", description: "Charging different prices to different customers for the same product based on willingness to pay.", keyInsights: ["Capture more consumer surplus", "Requires market segmentation", "Information enables discrimination"], example: "Airlines charge business travelers more than tourists for the same seat through fare class structures.", quote: "The iron rule of nature is: you get what you reward for.", related: ["Pricing Power", "Consumer Surplus"] },
+            { id: 116, title: "Double-Entry Bookkeeping", category: "microeconomics", description: "Every transaction affects two accounts. The system that enables modern business accounting.", keyInsights: ["Debits must equal credits", "Creates self-checking system", "Enables complex financial tracking"], example: "When you buy inventory, cash decreases and inventory increases. Both sides balance.", quote: "The great useful model in accounting is the double-entry system.", related: ["Financial Statements", "Cash Flow"] },
+            { id: 117, title: "Utility", category: "microeconomics", description: "The satisfaction or benefit derived from consuming goods or services. Utility is subjective.", keyInsights: ["Marginal utility usually decreases", "Utility differs between people", "Price reflects utility at the margin"], example: "The first slice of pizza provides more utility than the fifth. Marginal utility decreases.", quote: "Never interrupt compound interest.", related: ["Marginal Utility", "Consumer Choice"] },
+            { id: 118, title: "Diminishing Returns", category: "microeconomics", description: "Each additional unit of input produces less additional output. Eventually, more effort yields less result.", keyInsights: ["Returns eventually diminish", "Know when to stop adding inputs", "Optimal point is before maximum"], example: "Adding fertilizer increases crop yield, but at decreasing rates. Eventually, more fertilizer hurts.", quote: "There are no gains without pains.", related: ["Marginal Thinking", "Optimization"] },
+            { id: 119, title: "Barriers to Entry", category: "microeconomics", description: "Obstacles that make it hard for new competitors to enter a market. Barriers protect incumbents.", keyInsights: ["High barriers = sustainable profits", "Barriers can erode over time", "Government, capital, and expertise create barriers"], example: "Pharmaceutical patents create temporary barriers. Massive capital requirements create permanent ones.", quote: "A great business at a fair price is superior to a fair business at a great price.", related: ["Moats", "Competition"] },
+            { id: 120, title: "Bribery", category: "microeconomics", description: "Payments to influence decisions. Corruption distorts markets and destroys trust.", keyInsights: ["Bribery is everywhere in various forms", "It creates systemic inefficiency", "Zero tolerance is the only policy"], example: "A company that bribes officials faces legal risk and creates dependency on continued corruption.", quote: "Remember that reputation and integrity are your most valuable assets.", related: ["Incentives", "Trust"] },
+            { id: 121, title: "Arbitrage", category: "microeconomics", description: "Profiting from price differences in different markets. Arbitrage eliminates itself by correcting prices.", keyInsights: ["Pure arbitrage is risk-free profit", "Arbitrage opportunities disappear quickly", "Market efficiency limits arbitrage"], example: "Buying gold in London and selling in New York if prices differ, until prices equalize.", quote: "The iron rule of the marketplace is: you can't be worth more than you're willing to pay.", related: ["Market Efficiency", "Equilibrium"] },
+            { id: 122, title: "Agency Costs", category: "microeconomics", description: "Costs arising from conflicts between principals and agents. Monitoring and incentive alignment are costly.", keyInsights: ["Separation of ownership and control creates costs", "Monitoring is imperfect", "Align interests through ownership"], example: "Corporate managers may prioritize empire-building over shareholder returns without proper incentives.", quote: "We look for three things: intelligence, energy, and integrity. If they don't have the last one, don't even bother with the first two.", related: ["Principal-Agent Problem", "Incentives"] },
+            { id: 123, title: "Bundling", category: "microeconomics", description: "Selling multiple products together. Bundling captures value from diverse preferences.", keyInsights: ["Bundles can increase total revenue", "Effective when preferences are negatively correlated", "Can also be anticompetitive"], example: "Microsoft Office bundles Word, Excel, PowerPoint—some users value each differently, but the bundle captures more.", quote: "The way to get rich is to find a way to make other people rich.", related: ["Price Discrimination", "Pricing Strategy"] },
+            { id: 124, title: "Game Theory", category: "microeconomics", description: "Strategic interaction where outcomes depend on all players' choices. Think about others' thinking.", keyInsights: ["Your best move depends on others' moves", "Nash equilibrium: no one benefits from changing", "Repeated games differ from one-shot games"], example: "In pricing wars, both companies cutting prices can make both worse off—prisoner's dilemma.", quote: "Think about what the other person is going to think about what you're going to do.", related: ["Prisoner's Dilemma", "Competition"] },
+        ];
+
+        // Wisdom data
+        const wisdomData = [
+            { quote: "Spend each day trying to be a little wiser than you were when you woke up.", model: "Compounding Knowledge", desc: "Small daily improvements compound into extraordinary results over time." },
+            { quote: "It is remarkable how much long-term advantage people like us have gotten by trying to be consistently not stupid, instead of trying to be very intelligent.", model: "Inversion", desc: "Avoiding stupidity is easier and more reliable than seeking brilliance." },
+            { quote: "I think I've been in the top 5% of my age cohort all my life in understanding the power of incentives, and all my life I've underestimated it.", model: "Incentives", desc: "Never underestimate how powerfully incentives shape behavior." },
+            { quote: "Knowing what you don't know is more useful than being brilliant.", model: "Circle of Competence", desc: "Intellectual humility creates better outcomes than raw intelligence." },
+            { quote: "The first rule is that you can't really know anything if you just remember isolated facts. If the facts don't hang together on a latticework of theory, you don't have them in a usable form.", model: "Latticework of Models", desc: "Mental models must interconnect to be useful." },
+            { quote: "Show me the incentive and I will show you the outcome.", model: "Incentives", desc: "Behavior follows incentives. To predict behavior, examine incentives." },
+            { quote: "All I want to know is where I'm going to die, so I'll never go there.", model: "Inversion", desc: "Identify what leads to failure, then avoid those paths." },
+            { quote: "The big money is not in the buying and the selling, but in the waiting.", model: "Patience", desc: "Time is the friend of the wonderful business." },
+            { quote: "In my whole life, I have known no wise people who didn't read all the time—none, zero.", model: "Continuous Learning", desc: "Reading is the primary way to acquire wisdom." },
+            { quote: "It's not supposed to be easy. Anyone who finds it easy is stupid.", model: "Hard Work", desc: "Success requires sustained effort and intellectual honesty." },
+            { quote: "The iron rule of nature is: you get what you reward for.", model: "Reward Superresponse", desc: "Incentives, not intentions, determine outcomes." },
+            { quote: "Mimicry is very dangerous because you can find yourself mimicking the wrong model.", model: "Social Proof", desc: "Choose your models carefully—you become who you follow." },
+            { quote: "I never allow myself to have an opinion on anything that I don't know the other side's argument better than they do.", model: "Intellectual Honesty", desc: "Understand opposing views before forming opinions." },
+            { quote: "A great business at a fair price is superior to a fair business at a great price.", model: "Quality Investing", desc: "Quality matters more than cheapness." },
+            { quote: "The world is not driven by greed; it's driven by envy.", model: "Envy Tendency", desc: "Envy is more powerful than greed in driving behavior." },
+        ];
+
+        // Render all models
+        function renderModels(filter = 'all', searchTerm = '') {
+            const grid = document.getElementById('models-grid');
+            let filteredModels = allModels;
+
+            if (filter !== 'all') {
+                filteredModels = allModels.filter(m => m.category === filter);
+            }
+
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                filteredModels = filteredModels.filter(m =>
+                    m.title.toLowerCase().includes(term) ||
+                    m.description.toLowerCase().includes(term) ||
+                    m.category.toLowerCase().includes(term)
+                );
+            }
+
+            // Update count
+            document.getElementById('search-results').textContent =
+                searchTerm ? `Found ${filteredModels.length} models` : '';
+            document.getElementById('total-count').textContent = `${allModels.length} Mental Models`;
+
+            grid.innerHTML = filteredModels.map(model => `
+                <div class="model-card" onclick="openModal(${model.id})" data-category="${model.category}">
+                    <span class="model-number">#${model.id}</span>
+                    <span class="model-category ${model.category}">${model.category}</span>
+                    <h3>${model.title}</h3>
+                    <p>${model.description}</p>
+                </div>
+            `).join('');
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                body.removeAttribute('data-theme');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+            }
+        }
+
+        // Modal functions
+        function openModal(modelId) {
+            const model = allModels.find(m => m.id === modelId);
+            if (!model) return;
+
+            const categoryClass = model.category;
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = `
+                <span class="modal-category ${categoryClass}">${model.category}</span>
+                <h2>${model.title}</h2>
+                <p>${model.description}</p>
+
+                <h4>Key Insights</h4>
+                <ul>
+                    ${model.keyInsights.map(insight => `<li>${insight}</li>`).join('')}
+                </ul>
+
+                <h4>Real-World Example</h4>
+                <p>${model.example}</p>
+
+                <div class="modal-quote">
+                    "${model.quote}"
+                </div>
+
+                ${model.related ? `
+                <div class="related-models">
+                    <h4>Related Mental Models</h4>
+                    <div class="related-tags">
+                        ${model.related.map(r => `<span class="related-tag" onclick="searchRelated('${r}')">${r}</span>`).join('')}
+                    </div>
+                </div>
+                ` : ''}
+            `;
+
+            document.getElementById('modal-overlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function searchRelated(term) {
+            closeModalBtn();
+            document.getElementById('search-input').value = term;
+            renderModels('all', term);
+            document.getElementById('models').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeModal(event) {
+            if (event.target === document.getElementById('modal-overlay')) {
+                closeModalBtn();
+            }
+        }
+
+        function closeModalBtn() {
+            document.getElementById('modal-overlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            document.querySelector(`[data-filter="${category}"]`)?.classList.add('active');
+            document.getElementById('search-input').value = '';
+            renderModels(category);
+            document.getElementById('models').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Refresh wisdom
+        function refreshWisdom() {
+            const randomIndex = Math.floor(Math.random() * wisdomData.length);
+            const wisdom = wisdomData[randomIndex];
+
+            document.getElementById('wisdom-quote').textContent = `"${wisdom.quote}"`;
+            document.getElementById('wisdom-model').textContent = wisdom.model;
+            document.getElementById('wisdom-desc').textContent = wisdom.desc;
+        }
+
+        // Too Hard Pile
+        function showTooHard() {
+            alert("📚 The 'Too Hard' Pile\n\nMunger famously kept three baskets on his desk: In, Out, and Too Hard.\n\nSome problems are simply too complex to solve reliably:\n\n• Predicting interest rates\n• Timing market cycles\n• Complex derivatives\n• Cryptocurrency valuations\n• Macroeconomic forecasting\n• Political predictions\n\n\"We have three baskets: In, Out, and Too Hard. We have to have the insight to put things in the Too Hard pile and leave them there.\"\n\n— Charlie Munger");
+        }
+
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderModels();
+
+            // Search functionality
+            document.getElementById('search-input').addEventListener('input', function(e) {
+                const activeFilter = document.querySelector('.filter-pill.active')?.dataset.filter || 'all';
+                renderModels(activeFilter, e.target.value);
+            });
+
+            // Filter pills
+            document.querySelectorAll('.filter-pill').forEach(pill => {
+                pill.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+                    this.classList.add('active');
+                    const searchTerm = document.getElementById('search-input').value;
+                    renderModels(this.dataset.filter, searchTerm);
+                });
+            });
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.getElementById('navbar');
+                const backToTop = document.getElementById('back-to-top');
+
+                if (window.scrollY > 50) {
+                    navbar.classList.add('nav-scrolled');
+                } else {
+                    navbar.classList.remove('nav-scrolled');
+                }
+
+                if (window.scrollY > 500) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeModalBtn();
+                }
+                if (e.key === '/' && !e.target.matches('input')) {
+                    e.preventDefault();
+                    document.getElementById('search-input').focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
